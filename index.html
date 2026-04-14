@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Workflow</p>
+      <h1>Kanban Task Board</h1>
+    </div>
+    <div class="header-actions">
+      <span class="task-counter" id="taskCounter" aria-live="polite">0 Tasks</span>
+      <label class="filter-control" for="priorityFilter">
+        <span>Priority</span>
+        <select id="priorityFilter" aria-label="Filter tasks by priority">
+          <option value="all">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="board" aria-label="Kanban board">
+    <section id="todo" class="board-column" aria-labelledby="todoHeading">
+      <div class="column-header">
+        <h2 id="todoHeading">To Do</h2>
+        <button type="button" class="column-button add-task-btn" data-column="todo">Add Task</button>
+      </div>
+      <ul class="task-list" data-column-list="todo" aria-label="To Do tasks"></ul>
+    </section>
+
+    <section id="inprogress" class="board-column" aria-labelledby="inprogressHeading">
+      <div class="column-header">
+        <h2 id="inprogressHeading">In Progress</h2>
+        <button type="button" class="column-button add-task-btn" data-column="inprogress">Add Task</button>
+      </div>
+      <ul class="task-list" data-column-list="inprogress" aria-label="In Progress tasks"></ul>
+    </section>
+
+    <section id="done" class="board-column" aria-labelledby="doneHeading">
+      <div class="column-header">
+        <h2 id="doneHeading">Done</h2>
+        <div class="column-actions">
+          <button type="button" class="column-button add-task-btn" data-column="done">Add Task</button>
+          <button type="button" class="column-button clear-button" id="clearDoneBtn">Clear All</button>
+        </div>
+      </div>
+      <ul class="task-list" data-column-list="done" aria-label="Done tasks"></ul>
+    </section>
+  </main>
+
+  <div class="modal-overlay is-hidden" id="taskModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Task Details</h2>
+      </div>
+      <form id="taskForm" class="task-form">
+        <input type="hidden" id="taskId">
+        <input type="hidden" id="taskColumn">
+
+        <label class="form-field" for="taskTitle">
+          <span>Title</span>
+          <input id="taskTitle" name="taskTitle" type="text" required maxlength="80">
+        </label>
+
+        <label class="form-field" for="taskDescription">
+          <span>Description</span>
+          <textarea id="taskDescription" name="taskDescription" rows="4" maxlength="240"></textarea>
+        </label>
+
+        <label class="form-field" for="taskPriority">
+          <span>Priority</span>
+          <select id="taskPriority" name="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <label class="form-field" for="taskDueDate">
+          <span>Due Date</span>
+          <input id="taskDueDate" name="taskDueDate" type="date">
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="modal-button primary">Save</button>
+          <button type="button" class="modal-button secondary" id="cancelModalBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="taskmanager.js"></script>
+</body>
+</html>
